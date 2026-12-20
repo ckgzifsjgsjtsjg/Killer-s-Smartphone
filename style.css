@@ -50,3 +50,10 @@ button{font:inherit}
 .menu-button.play-button{border:0;background:linear-gradient(135deg,#e45b65,#b93445);box-shadow:0 8px 24px #d94b5833}
 .menu-version{margin-top:42px;font-size:9px;letter-spacing:2px;color:#78859a}
 .modal-copy.rich-copy{line-height:1.8}
+
+
+/* Phone zoom transition when the story begins */
+.phone{transform:scale(1);opacity:1;transform-origin:center center;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .55s ease}
+.phone.phone-zoom-start{transform:scale(.55);opacity:0}
+.phone.phone-zoom-active{transform:scale(1);opacity:1}
+@media(prefers-reduced-motion:reduce){.phone{transition:none}.phone.phone-zoom-start{transform:none;opacity:1}}
