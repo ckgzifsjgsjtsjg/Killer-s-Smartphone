@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--muted:#8792a6;--text:#f4f6fb;--accent:#d94b58}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 20%,#1b263b 0%,#0d1422 38%,var(--bg) 75%);color:var(--text);font-family:Manrope,system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+button{font:inherit}
+.game-shell{width:min(100%,390px);display:grid;justify-items:center;gap:22px}
+.phone{position:relative;width:100%;aspect-ratio:9/19.5;overflow:hidden;border:1px solid #536078;border-radius:42px;background:linear-gradient(155deg,#202c40 0%,#111a2b 45%,#080d17 100%);box-shadow:0 30px 90px #000b,inset 0 0 0 7px #05080e;display:flex;flex-direction:column;padding:17px 22px 18px}
+.phone:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 34%,#52617a30,transparent 55%);pointer-events:none}
+.dynamic-island{position:absolute;z-index:2;top:11px;left:50%;transform:translateX(-50%);width:92px;height:25px;border-radius:20px;background:#030508}
+.status-bar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 5px}
+.lock-content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:24px}
+.eyebrow,.modal-kicker{font-size:10px;font-weight:800;letter-spacing:3px;color:#aab5c8}
+.clock{font-size:clamp(64px,18vw,82px);font-weight:500;letter-spacing:-5px;line-height:1.15;margin-top:8px;font-variant-numeric:tabular-nums}
+.date{margin:7px 0 34px;color:#c0c8d6;font-size:14px}
+.lock-symbol{width:72px;height:72px;border:1px solid #8390a855;border-radius:50%;display:grid;place-items:center;font-size:35px;color:#d9e0ed;background:#ffffff08;margin-bottom:20px}
+.locked-title{font-size:13px;font-weight:800;letter-spacing:1.3px;margin:0}
+.locked-hint{font-size:11px;color:var(--muted);margin:9px 0 28px}
+.emergency-button,.primary-button{border:0;border-radius:15px;background:linear-gradient(135deg,#e45b65,#b93445);color:white;font-size:12px;font-weight:800;letter-spacing:1px;padding:17px 20px;width:100%;box-shadow:0 8px 24px #d94b5833;cursor:pointer}
+.emergency-button:active,.primary-button:active{transform:scale(.98)}
+.phone-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;color:#7f8ba0}
+.phone-footer span{height:1px;width:18px;background:#64708766}
+.phone-footer small{font-size:8px;letter-spacing:1.2px}
+.outside-caption{font-size:11px;letter-spacing:1.1px;color:#8792a6;text-align:center;margin:0}
+.modal{width:min(calc(100% - 32px),360px);padding:0;border:1px solid #39465d;border-radius:24px;background:#111a2a;color:var(--text);box-shadow:0 24px 80px #000b}
+.modal::backdrop{background:#02050bcc;backdrop-filter:blur(7px)}
+.modal-card{position:relative;padding:28px;display:grid;gap:13px}
+.close-button{position:absolute;right:17px;top:13px;background:none;border:0;color:#aab5c8;font-size:27px;cursor:pointer}
+.modal-kicker{margin:0;color:#e16a75}
+.modal h1{font-size:23px;margin:0}
+.modal-copy{font-size:12px;color:#aab5c8;line-height:1.6;margin:0 0 4px}
+.number-button{display:flex;align-items:center;gap:15px;text-align:left;border:1px solid #3b4960;border-radius:14px;background:#1a2639;color:white;padding:13px;cursor:pointer}
+.number-button strong{font-size:24px;min-width:52px}
+.number-button span{font-size:10px;color:#aab5c8}
+.number-button:hover{border-color:#e16a75}
+.disclaimer{font-size:9px;line-height:1.5;color:#78859a;margin:5px 0 0}
+.call-pulse{width:76px;height:76px;margin:8px auto;border:1px solid #e16a7566;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#f17b84;background:#e16a7512}
+@media(min-width:600px){.game-shell{width:340px}.phone{padding-left:26px;padding-right:26px}}
+@media(prefers-reduced-motion:no-preference){.call-pulse{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 13px #e16a7510;transform:scale(1.04)}}}
