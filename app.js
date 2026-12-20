@@ -73,7 +73,11 @@ function updateClock() {
 document.querySelector("#play-story").addEventListener("click", () => {
   menu.hidden = true;
   phone.hidden = false;
+  phone.classList.add("phone-zoom-start");
   updateClock();
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => phone.classList.add("phone-zoom-active"));
+  });
 });
 document.querySelector("#open-language").addEventListener("click", () => languageDialog.showModal());
 document.querySelector("#open-credits").addEventListener("click", () => creditsDialog.showModal());
