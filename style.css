@@ -61,3 +61,16 @@ button{font:inherit}
 
 /* Interactive emergency dispatcher choices */
 .call-options{display:grid;gap:9px;margin:2px 0 4px}.call-choice{width:100%;min-height:48px;font-size:12px;font-weight:700;line-height:1.4}.call-choice:hover{background:#26344a;border-color:#e16a75}.call-options:empty{display:none}
+
+
+/* Clue journal and passcode puzzle */
+.lock-extra-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:10px}
+.secondary-button{border:1px solid #536078;border-radius:12px;background:#1a2639;color:#e8edf6;padding:12px 8px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.secondary-button:hover{border-color:#e16a75;background:#26344a}
+.clues-list{display:grid;gap:10px;max-height:42vh;overflow:auto}
+.clue-card{padding:13px;border:1px solid #3b4960;border-radius:13px;background:#1a2639}
+.clue-card strong{font-size:9px;letter-spacing:2px;color:#e16a75}
+.clue-card p,.empty-clues{font-size:12px;line-height:1.6;color:#d0d8e6;margin:7px 0 0}
+.passcode-input{width:100%;padding:16px;border:1px solid #536078;border-radius:13px;background:#080e19;color:#fff;text-align:center;font-size:28px;letter-spacing:12px;outline:none}
+.passcode-input:focus{border-color:#e16a75}
+.passcode-feedback{min-height:18px;margin:0;color:#f17b84;font-size:11px;text-align:center}
