@@ -11,7 +11,18 @@
 </head>
 <body>
   <main class="game-shell">
-    <section class="phone" aria-label="Экран неизвестного смартфона">
+    <section class="main-menu" id="main-menu">
+      <p class="menu-kicker">A DIGITAL DETECTIVE THRILLER</p>
+      <h1 class="game-title">KILLER'S<br><span>SMARTPHONE</span></h1>
+      <p class="menu-subtitle">FIND AND STOP!</p>
+      <div class="menu-actions">
+        <button class="menu-button play-button" id="play-story" type="button" data-i18n="play">PLAY STORY</button>
+        <button class="menu-button" id="open-language" type="button" data-i18n="language">LANGUAGE</button>
+        <button class="menu-button" id="open-credits" type="button" data-i18n="credits">CREDITS</button>
+      </div>
+      <p class="menu-version">DEMO · VERSION 0.3.0</p>
+    </section>
+    <section class="phone" id="story-phone" hidden aria-label="Экран неизвестного смартфона">
       <div class="dynamic-island"></div>
       <div class="status-bar"><span>● ● ●</span><span id="status-time">09:41</span><span>▮▮▮  ▰</span></div>
       <div class="lock-content">
