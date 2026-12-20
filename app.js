@@ -22,7 +22,8 @@ const translations = {
     disclaimer:"This is a fictional game scene. No real call will be placed.",
     languageTitle:"Select language", creditsTitle:"Credits",
     creditsText:"Killer's Smartphone: Find And Stop!<br><br>Concept, story and development: Indie project<br>Built with HTML, CSS and JavaScript.",
-    back:"BACK", callEnd:"End call"
+    back:"BACK", callEnd:"End call",
+    dispatcher:"Emergency operator", chooseService:"Which service do you need?", police:"Police", fire:"Fire service", medical:"Medical help", foundPhone:"I found an unknown phone", worryingMessage:"I received a worrying message", unsure:"I am not sure what happened", serviceSelected:"Your request has been recorded in this game simulation. The operator will guide the next step.", policeDetail:"You found an unknown device and want the situation checked", fireDetail:"There is a possible fire or smoke report", medicalDetail:"Someone may need medical assistance", finish:"Understood. Stay in a safe place. This fictional call is now ending."
   },
   ru: {
     play:"ИГРАТЬ", language:"ЯЗЫК", credits:"АВТОРЫ",
@@ -34,7 +35,8 @@ const translations = {
     disclaimer:"Это вымышленная игровая сцена. Реальный звонок не совершается.",
     languageTitle:"Выбери язык", creditsTitle:"Авторы",
     creditsText:"Killer's Smartphone: Find And Stop!<br><br>Идея, сюжет и разработка: независимый проект<br>Создано на HTML, CSS и JavaScript.",
-    back:"НАЗАД", callEnd:"Завершить"
+    back:"НАЗАД", callEnd:"Завершить",
+    dispatcher:"Оператор экстренной службы", chooseService:"Какая помощь тебе нужна?", police:"Полиция", fire:"Пожарная служба", medical:"Медицинская помощь", foundPhone:"Я нашёл неизвестный телефон", worryingMessage:"Я получил тревожное сообщение", unsure:"Я не уверен, что произошло", serviceSelected:"Запрос зарегистрирован в игровой симуляции. Оператор подскажет следующий шаг.", policeDetail:"Ты нашёл неизвестное устройство и просишь проверить ситуацию", fireDetail:"Поступило сообщение о возможном пожаре или дыме", medicalDetail:"Возможно, кому-то нужна медицинская помощь", finish:"Понятно. Оставайся в безопасном месте. Игровой вызов завершён."
   }
 };
 
@@ -94,17 +96,50 @@ document.querySelectorAll("[data-back]").forEach(button => {
 });
 document.querySelector("#emergency-open").addEventListener("click", () => emergencyDialog.showModal());
 
+const callOptions = document.querySelector("#call-options");
+function showCallChoices(items) {
+  callOptions.replaceChildren();
+  items.forEach(item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "number-button call-choice";
+    button.textContent = translations[language][item.label];
+    button.addEventListener("click", item.action);
+    callOptions.append(button);
+  });
+}
+function endGameCall() {
+  callMessage.textContent = translations[language].finish;
+  callOptions.replaceChildren();
+  callTitle.textContent = translations[language].dispatcher;
+}
 document.querySelectorAll("[data-number]").forEach(button => {
   button.addEventListener("click", () => {
     const number = button.dataset.number;
     emergencyDialog.close();
-    callTitle.textContent = `${language === "ru" ? "Вызов" : "Calling"} ${number}`;
-    callMessage.textContent = language === "ru"
-      ? "Соединение не установлено. Это только демонстрация интерфейса внутри игры."
-      : "No connection. This is only an in-game interface demonstration.";
+    callTitle.textContent = (language === "ru" ? "Оператор · " : "Operator · ") + number;
+    callMessage.textContent = translations[language].chooseService;
     callDialog.showModal();
+    showCallChoices([
+      {label:"police",action:() => chooseSituation("policeDetail")},
+      {label:"fire",action:() => chooseSituation("fireDetail")},
+      {label:"medical",action:() => chooseSituation("medicalDetail")}
+    ]);
   });
 });
+function chooseSituation(detailKey) {
+  callMessage.textContent = translations[language][detailKey];
+  showCallChoices([
+    {label:"foundPhone",action:() => finishCallStep("foundPhone")},
+    {label:"worryingMessage",action:() => finishCallStep("worryingMessage")},
+    {label:"unsure",action:() => finishCallStep("unsure")}
+  ]);
+}
+function finishCallStep(choiceKey) {
+  callMessage.textContent = translations[language][choiceKey] + ". " + translations[language].serviceSelected;
+  showCallChoices([{label:"finish",action:endGameCall}]);
+}
+document.querySelector("#call-end").addEventListener("click", () => callOptions.replaceChildren());
 
 applyLanguage();
 updateClock();
