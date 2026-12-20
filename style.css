@@ -37,3 +37,16 @@ button{font:inherit}
 .call-pulse{width:76px;height:76px;margin:8px auto;border:1px solid #e16a7566;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#f17b84;background:#e16a7512}
 @media(min-width:600px){.game-shell{width:340px}.phone{padding-left:26px;padding-right:26px}}
 @media(prefers-reduced-motion:no-preference){.call-pulse{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 13px #e16a7510;transform:scale(1.04)}}}
+
+[hidden]{display:none!important}
+.main-menu{width:100%;min-height:min(720px,88svh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 22px;border:1px solid #536078;border-radius:34px;background:linear-gradient(155deg,#202c40 0%,#111a2b 48%,#080d17 100%);box-shadow:0 30px 90px #000b,inset 0 0 0 6px #05080e}
+.menu-kicker{font-size:9px;font-weight:800;letter-spacing:3px;color:#aab5c8}
+.game-title{font-size:clamp(35px,10vw,49px);line-height:1.04;letter-spacing:-2px;margin:20px 0 5px}
+.game-title span{color:#e16a75}
+.menu-subtitle{font-size:11px;letter-spacing:6px;color:#b5c0d2;margin:8px 0 54px}
+.menu-actions{width:100%;display:grid;gap:13px}
+.menu-button{width:100%;padding:16px;border:1px solid #536078;border-radius:13px;background:#1a2639;color:#edf1f8;font-size:12px;font-weight:800;letter-spacing:2px;cursor:pointer}
+.menu-button:hover{border-color:#e16a75;background:#26344a}
+.menu-button.play-button{border:0;background:linear-gradient(135deg,#e45b65,#b93445);box-shadow:0 8px 24px #d94b5833}
+.menu-version{margin-top:42px;font-size:9px;letter-spacing:2px;color:#78859a}
+.modal-copy.rich-copy{line-height:1.8}
