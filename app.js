@@ -5,30 +5,103 @@ const emergencyDialog = document.querySelector("#emergency-dialog");
 const callDialog = document.querySelector("#call-dialog");
 const callTitle = document.querySelector("#call-title");
 const callMessage = document.querySelector("#call-message");
+const menu = document.querySelector("#main-menu");
+const phone = document.querySelector("#story-phone");
+const languageDialog = document.querySelector("#language-dialog");
+const creditsDialog = document.querySelector("#credits-dialog");
+
+let language = "en";
+const translations = {
+  en: {
+    play:"PLAY STORY", language:"LANGUAGE", credits:"CREDITS",
+    unknown:"UNKNOWN DEVICE", locked:"PHONE LOCKED",
+    hint:"A password is required to access this device",
+    emergency:"EMERGENCY CALL", caption:"Find the truth. Before it's too late.",
+    dialogTitle:"Emergency call", dialogCopy:"Choose a number for the in-game simulation.",
+    number112:"Universal emergency number", number911:"Emergency number",
+    disclaimer:"This is a fictional game scene. No real call will be placed.",
+    languageTitle:"Select language", creditsTitle:"Credits",
+    creditsText:"Killer's Smartphone: Find And Stop!<br><br>Concept, story and development: Indie project<br>Built with HTML, CSS and JavaScript.",
+    back:"BACK", callEnd:"End call"
+  },
+  ru: {
+    play:"ИГРАТЬ", language:"ЯЗЫК", credits:"АВТОРЫ",
+    unknown:"НЕИЗВЕСТНОЕ УСТРОЙСТВО", locked:"ТЕЛЕФОН ЗАБЛОКИРОВАН",
+    hint:"Для доступа требуется пароль", emergency:"ЭКСТРЕННЫЙ ВЫЗОВ",
+    caption:"Найди правду. Пока не стало слишком поздно.",
+    dialogTitle:"Экстренный вызов", dialogCopy:"Выбери номер для игровой симуляции.",
+    number112:"Единый номер экстренных служб", number911:"Экстренный номер",
+    disclaimer:"Это вымышленная игровая сцена. Реальный звонок не совершается.",
+    languageTitle:"Выбери язык", creditsTitle:"Авторы",
+    creditsText:"Killer's Smartphone: Find And Stop!<br><br>Идея, сюжет и разработка: независимый проект<br>Создано на HTML, CSS и JavaScript.",
+    back:"НАЗАД", callEnd:"Завершить"
+  }
+};
+
+function applyLanguage() {
+  const t = translations[language];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t[el.dataset.i18n];
+  });
+  document.querySelector(".eyebrow").textContent = t.unknown;
+  document.querySelector(".locked-title").textContent = t.locked;
+  document.querySelector(".locked-hint").textContent = t.hint;
+  document.querySelector("#emergency-open").textContent = t.emergency;
+  document.querySelector(".outside-caption").textContent = t.caption;
+  document.querySelector("#dialog-title").textContent = t.dialogTitle;
+  document.querySelector(".modal-copy").textContent = t.dialogCopy;
+  document.querySelectorAll(".number-button span")[0].textContent = t.number112;
+  document.querySelectorAll(".number-button span")[1].textContent = t.number911;
+  document.querySelectorAll(".disclaimer")[0].textContent = t.disclaimer;
+  document.querySelector("#language-title").textContent = t.languageTitle;
+  document.querySelector("#credits-title").textContent = t.creditsTitle;
+  document.querySelector("#credits-copy").innerHTML = t.creditsText;
+  document.querySelectorAll("[data-back]").forEach(el => el.textContent = t.back);
+  document.querySelector("#call-end").textContent = t.callEnd;
+}
 
 function updateClock() {
   const now = new Date();
-  const time = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" }).format(now);
+  const time = new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en-GB", { hour:"2-digit", minute:"2-digit" }).format(now);
   clock.textContent = time;
   statusTime.textContent = time;
-  date.textContent = new Intl.DateTimeFormat("ru-RU", {
-    weekday: "long", day: "numeric", month: "long"
+  date.textContent = new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en-GB", {
+    weekday:"long", day:"numeric", month:"long"
   }).format(now);
 }
 
-document.querySelector("#emergency-open").addEventListener("click", () => {
-  emergencyDialog.showModal();
+document.querySelector("#play-story").addEventListener("click", () => {
+  menu.hidden = true;
+  phone.hidden = false;
+  updateClock();
 });
+document.querySelector("#open-language").addEventListener("click", () => languageDialog.showModal());
+document.querySelector("#open-credits").addEventListener("click", () => creditsDialog.showModal());
+document.querySelectorAll("[data-language]").forEach(button => {
+  button.addEventListener("click", () => {
+    language = button.dataset.language;
+    applyLanguage();
+    updateClock();
+    languageDialog.close();
+  });
+});
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+document.querySelector("#emergency-open").addEventListener("click", () => emergencyDialog.showModal());
 
-document.querySelectorAll("[data-number]").forEach((button) => {
+document.querySelectorAll("[data-number]").forEach(button => {
   button.addEventListener("click", () => {
     const number = button.dataset.number;
     emergencyDialog.close();
-    callTitle.textContent = `Вызов ${number}`;
-    callMessage.textContent = "Соединение не установлено. Это только демонстрация интерфейса внутри игры.";
+    callTitle.textContent = `${language === "ru" ? "Вызов" : "Calling"} ${number}`;
+    callMessage.textContent = language === "ru"
+      ? "Соединение не установлено. Это только демонстрация интерфейса внутри игры."
+      : "No connection. This is only an in-game interface demonstration.";
     callDialog.showModal();
   });
 });
 
+applyLanguage();
 updateClock();
 setInterval(updateClock, 1000);
