@@ -57,3 +57,7 @@ button{font:inherit}
 .phone.phone-zoom-start{transform:scale(.55);opacity:0}
 .phone.phone-zoom-active{transform:scale(1);opacity:1}
 @media(prefers-reduced-motion:reduce){.phone{transition:none}.phone.phone-zoom-start{transform:none;opacity:1}}
+
+
+/* Interactive emergency dispatcher choices */
+.call-options{display:grid;gap:9px;margin:2px 0 4px}.call-choice{width:100%;min-height:48px;font-size:12px;font-weight:700;line-height:1.4}.call-choice:hover{background:#26344a;border-color:#e16a75}.call-options:empty{display:none}
