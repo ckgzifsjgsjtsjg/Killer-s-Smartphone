@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Killer's Smartphone: Find And Stop! — детективная игра.">
+  <title>Killer's Smartphone: Find And Stop!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <section class="phone" aria-label="Экран неизвестного смартфона">
+      <div class="dynamic-island"></div>
+      <div class="status-bar"><span>● ● ●</span><span id="status-time">09:41</span><span>▮▮▮  ▰</span></div>
+      <div class="lock-content">
+        <p class="eyebrow">UNKNOWN DEVICE</p>
+        <div class="clock" id="clock">09:41</div>
+        <p class="date" id="date">20 декабря</p>
+        <div class="lock-symbol" aria-hidden="true">⌑</div>
+        <p class="locked-title">ТЕЛЕФОН ЗАБЛОКИРОВАН</p>
+        <p class="locked-hint">Для доступа требуется пароль</p>
+        <button class="emergency-button" id="emergency-open" type="button">ЭКСТРЕННЫЙ ВЫЗОВ</button>
+      </div>
+      <div class="phone-footer"><span></span><small>KILLER'S SMARTPHONE · PROTOTYPE 0.2</small><span></span></div>
+    </section>
+    <p class="outside-caption">Найди правду. Пока не стало слишком поздно.</p>
+  </main>
+
+  <dialog class="modal" id="emergency-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="modal-card">
+      <button class="close-button" value="cancel" aria-label="Закрыть">×</button>
+      <p class="modal-kicker">СИСТЕМНОЕ МЕНЮ</p>
+      <h1 id="dialog-title">Экстренный вызов</h1>
+      <p class="modal-copy">Выбери номер для игровой симуляции.</p>
+      <button class="number-button" value="112" data-number="112" type="button"><strong>112</strong><span>Единый номер экстренных служб</span></button>
+      <button class="number-button" value="911" data-number="911" type="button"><strong>911</strong><span>Экстренный номер</span></button>
+      <p class="disclaimer">Это вымышленная игровая сцена. Реальный звонок не совершается.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="call-dialog" aria-labelledby="call-title">
+    <form method="dialog" class="modal-card">
+      <p class="modal-kicker">СИМУЛЯЦИЯ ВЫЗОВА</p>
+      <h1 id="call-title">Соединение…</h1>
+      <div class="call-pulse" aria-hidden="true">⌁</div>
+      <p class="modal-copy" id="call-message">Идёт игровая симуляция вызова.</p>
+      <button class="primary-button" value="close">Завершить</button>
+      <p class="disclaimer">Игра не использует телефонную сеть и не звонит в службы.</p>
+    </form>
+  </dialog>
+</body>
+</html>
