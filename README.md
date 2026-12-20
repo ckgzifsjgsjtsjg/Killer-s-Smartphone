@@ -1,30 +1,32 @@
 # Killer's Smartphone: Find And Stop!
 
-An Android detective-thriller game built with Godot 4.
+A mobile-first detective thriller built as a lightweight web game.
 
 ## Current prototype
 
-**Version:** 0.1.0  
-**Platform:** Android  
-**Engine:** Godot 4  
-**Renderer:** Compatibility (mobile-friendly)
+**Version:** 0.2.0  
+**Target:** Android phones and modern browsers  
+**Technology:** HTML, CSS and JavaScript (no game engine required)
 
 ### Implemented
-- Portrait lock screen with live device time and date.
-- Locked-phone state.
-- Emergency-call menu with 112 and 911.
-- Fictional call simulation only; the game never places real calls.
+- Responsive smartphone-style lock screen.
+- Live clock and date in Russian.
+- Locked-device state.
+- Emergency menu with 112 and 911.
+- Fictional call interface only: the game never places real calls or contacts emergency services.
 
-### Project structure
-- `project.godot` — Godot project settings.
-- `scenes/Main.tscn` — main scene.
-- `scripts/main.gd` — lock screen and emergency-call UI.
+### Run the prototype
+Open the repository's GitHub Pages site after Pages is enabled, or open `index.html` in a browser. No Godot installation or build step is needed.
 
-## Open in Godot
+### Project files
+- `index.html` — game interface and dialogs.
+- `style.css` — phone design and responsive layout.
+- `app.js` — clock and in-game emergency-call simulation.
 
-1. Download or clone this repository.
-2. Open Godot 4 and choose **Import**.
-3. Select the folder containing `project.godot`.
-4. Run the project with **F6/F5**.
+## Planned
+- Password-entry puzzle.
+- Messages, contacts, gallery and notes.
+- Clues and investigation flow.
+- Multiple story outcomes.
 
-This is an early prototype. Android APK export will require the Android export templates and Android build setup in Godot.
+This is an early prototype. Android APK packaging can be added later with a web-to-APK wrapper; no APK has been built yet.
