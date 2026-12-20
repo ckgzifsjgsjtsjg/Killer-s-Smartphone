@@ -61,5 +61,22 @@
       <p class="disclaimer">Игра не использует телефонную сеть и не звонит в службы.</p>
     </form>
   </dialog>
+
+  <dialog class="modal" id="language-dialog" aria-labelledby="language-title">
+    <div class="modal-card">
+      <button class="close-button" data-back aria-label="Close">×</button>
+      <p class="modal-kicker">SETTINGS</p><h1 id="language-title">Select language</h1>
+      <button class="number-button" data-language="en" type="button"><strong>EN</strong><span>English</span></button>
+      <button class="number-button" data-language="ru" type="button"><strong>RU</strong><span>Русский</span></button>
+    </div>
+  </dialog>
+  <dialog class="modal" id="credits-dialog" aria-labelledby="credits-title">
+    <div class="modal-card">
+      <button class="close-button" data-back aria-label="Close">×</button>
+      <p class="modal-kicker">THE PEOPLE BEHIND THE GAME</p><h1 id="credits-title">Credits</h1>
+      <p class="modal-copy rich-copy" id="credits-copy"></p>
+      <button class="primary-button" data-back type="button">BACK</button>
+    </div>
+  </dialog>
 </body>
 </html>
