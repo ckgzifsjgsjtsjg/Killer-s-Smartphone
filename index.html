@@ -33,6 +33,7 @@
         <p class="locked-title">ТЕЛЕФОН ЗАБЛОКИРОВАН</p>
         <p class="locked-hint">Для доступа требуется пароль</p>
         <button class="emergency-button" id="emergency-open" type="button">ЭКСТРЕННЫЙ ВЫЗОВ</button>
+        <div class="lock-extra-actions"><button class="secondary-button" id="clues-open" type="button">УЛИКИ</button><button class="secondary-button" id="passcode-open" type="button">ВВЕСТИ КОД</button></div>
       </div>
       <div class="phone-footer"><span></span><small>KILLER'S SMARTPHONE · PROTOTYPE 0.2</small><span></span></div>
     </section>
@@ -63,6 +64,25 @@
     </form>
   </dialog>
 
+  <dialog class="modal" id="clues-dialog" aria-labelledby="clues-title">
+    <div class="modal-card">
+      <button class="close-button" data-back aria-label="Close">×</button>
+      <p class="modal-kicker">INVESTIGATION</p><h1 id="clues-title">Улики</h1>
+      <p class="modal-copy" id="clues-intro">Собранные подсказки помогут восстановить пароль.</p>
+      <div id="clues-list" class="clues-list"></div>
+      <button class="primary-button" data-back type="button">НАЗАД</button>
+    </div>
+  </dialog>
+  <dialog class="modal" id="passcode-dialog" aria-labelledby="passcode-title">
+    <form class="modal-card" id="passcode-form">
+      <button class="close-button" type="button" data-close-passcode aria-label="Close">×</button>
+      <p class="modal-kicker">DEVICE SECURITY</p><h1 id="passcode-title">Введите пароль</h1>
+      <p class="modal-copy" id="passcode-hint">Четыре цифры. Ищите подсказки в уликах.</p>
+      <input class="passcode-input" id="passcode-input" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Четырёхзначный код">
+      <p class="passcode-feedback" id="passcode-feedback" aria-live="polite"></p>
+      <button class="primary-button" type="submit" id="passcode-submit">ПОДТВЕРДИТЬ</button>
+    </form>
+  </dialog>
   <dialog class="modal" id="language-dialog" aria-labelledby="language-title">
     <div class="modal-card">
       <button class="close-button" data-back aria-label="Close">×</button>
